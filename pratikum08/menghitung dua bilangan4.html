@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Menghitung Jumlah Dua Bilangan</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #06cfe1;
+            margin: 0
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(20, 30, 60, 0.08);
+            width: 420px;
+            max-width: 92%
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 10px;
+            color: #0f1724
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: #475569
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        input[type="number"],
+        input[readonly] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-size: 16px
+        }
+
+        .small {
+            width: 68px;
+            text-align: center
+        }
+
+        .result {
+            background: #fbfdff
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 6px
+        }
+
+        .note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #64748b
+        }
+
+        .reset {
+            margin-top: 12px;
+            background: #0ea5a4;
+            color: white;
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+
+        <label for="a">Bilangan A</label>
+        <input id="a" type="number" step="any" value="4" onchange="hitung()" />
+
+        <div style="height:10px"></div>
+
+        <div class="row">
+            <input id="b" class="small" type="number" step="any" value="5" onchange="hitung()" />
+            <div style="font-size:20px;color:#0f1724">+</div>
+            <input id="c" class="small" type="number" step="any" value="4" onchange="hitung()" />
+            <div style="font-size:20px;color:#0f1724">=</div>
+            <input id="hasil" class="small result" type="text" readonly />
+        </div>
+
+        <div class="note">Catatan: setiap kali Anda mengubah nilai pada kotak input, hasil akan otomatis diperbarui
+            menggunakan event <code>onchange</code>.</div>
+        <button class="reset" onclick="resetDefault()">Reset ke contoh</button>
+    </div>
+
+    <script>
+        function parseNum(el) {
+            const v = el.value.trim();
+            const n = Number(v);
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function hitung() {
+            const a = document.getElementById('a');
+            const b = document.getElementById('b');
+            const c = document.getElementById('c');
+            const out = document.getElementById('hasil');
+
+            const sum = parseNum(b) + parseNum(c);
+
+            out.value = sum;
+        }
+
+        function resetDefault() {
+            document.getElementById('a').value = 4;
+            document.getElementById('b').value = 5;
+            document.getElementById('c').value = 4;
+            hitung();
+        }
+        window.addEventListener('DOMContentLoaded', hitung);
+    </script>
+</body>
+
+</html>

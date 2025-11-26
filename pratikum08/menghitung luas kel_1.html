@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Praktikum Mandiri - Soal 1</title>
+    <style>
+        :root {
+            --bg: #f6fbff;
+            --card: #ffffff;
+            --accent: #2b8cf6;
+            --muted: #6b7280
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Segoe, Roboto, "Helvetica Neue", Arial;
+            margin: 0;
+            background: var(--bg);
+            color: #0b1220
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 24px
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ffffffcc, #f0f7ff);
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(20, 36, 60, 0.06)
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            color: var(--accent)
+        }
+
+        h2 {
+            margin: 18px 0 6px;
+            font-size: 22px;
+            color: #16407a
+        }
+
+        p.lead {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .card {
+            background: var(--card);
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(16, 40, 80, 0.04)
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        input[type=number] {
+            flex: 1;
+            min-width: 160px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #dfe7f4;
+            font-size: 16px
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        button.secondary {
+            background: #f3f6fb;
+            color: #163a66
+        }
+
+        .results {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8fbff;
+            border: 1px solid #e6f0ff
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        footer {
+            margin-top: 22px;
+            text-align: right;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media (max-width:520px) {
+            h1 {
+                font-size: 20px
+            }
+
+            h2 {
+                font-size: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <form id="circleForm" onsubmit="return false;">
+                <label for="radius">Masukkan jari-jari (L) dalam satuan:</label>
+                <div class="row">
+                    <input id="radius" type="number" step="any" min="0" placeholder="Contoh: 5" required />
+                    <button id="calcBtn" type="button">Hitung</button>
+                    <button id="clearBtn" type="button" class="secondary">Reset</button>
+                </div>
+                <div class="results" id="results" aria-live="polite" style="display:none;">
+                    <div><strong>Luas (A):</strong> <span id="area"></span></div>
+                    <div><strong>Keliling (C):</strong> <span id="circumference"></span></div>
+                    <div class="muted">Menggunakan π ≈ Math.PI (presisi JavaScript)</div>
+                </div>
+            </form>
+        </div>
+
+        <footer>Soal 1 • Praktikum Mandiri</footer>
+    </div>
+
+    <script>
+        const radiusInput = document.getElementById('radius');
+        const calcBtn = document.getElementById('calcBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const results = document.getElementById('results');
+        const areaEl = document.getElementById('area');
+        const circEl = document.getElementById('circumference');
+
+        function formatNumber(n) {
+            return Number.isFinite(n) ? parseFloat(n.toFixed(6)).toString() : '-';
+        }
+
+        function calculate() {
+            const r = parseFloat(radiusInput.value);
+            if (Number.isNaN(r) || r < 0) {
+                alert('Masukkan jari-jari valid (angka >= 0).');
+                return;
+            }
+            const area = Math.PI * r * r;
+            const circumference = 2 * Math.PI * r;
+            areaEl.textContent = formatNumber(area) + ' satuan²';
+            circEl.textContent = formatNumber(circumference) + ' satuan';
+            results.style.display = 'block';
+        }
+
+        calcBtn.addEventListener('click', calculate);
+        radiusInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+        clearBtn.addEventListener('click', () => {
+            radiusInput.value = '';
+            results.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
